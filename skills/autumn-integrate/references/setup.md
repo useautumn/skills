@@ -111,7 +111,11 @@ pnpm dlx atmn push --yes
 </Step>
 
 <Step title="Installation">
-[Create an Autumn Secret key](https://app.useautumn.com/sandbox/dev?tab=api_keys), and paste it in your `.env` variables. Then, install the Autumn SDK. If you're using the CLI, this will be done for you.
+You don't need an account to start. Get a sandbox secret key with `bunx atmn init --keyless`, or, for agents, with one HTTP call described in [auth.md](https://useautumn.com/auth.md) (see the [agent quickstart](/documentation/mcp)). Link the sandbox to an account whenever you're ready.
+
+If you'd rather sign in first, [create a secret key in the dashboard](https://app.useautumn.com/sandbox/dev?tab=api_keys) instead.
+
+Put the key in your `.env` variables, then install the Autumn SDK. If you're using the CLI, this is done for you.
 
 ```bash .env
 AUTUMN_SECRET_KEY=am_sk_test_42424242...

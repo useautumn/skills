@@ -401,13 +401,93 @@ curl -X POST "https://api.useautumn.com/v1/licenses.release" \
 
 </CodeGroup>
 
-Releasing frees the seat but does not change what the customer pays — they keep the seats they bought. To stop paying for one, attach the parent plan again with a lower `quantity`.
+Releasing frees the seat but does not change what the customer pays — they keep the seats they bought. To stop paying for one as well, pass `reduce_quantity: true`, or [lower the seat count](#remove-seats-from-the-next-cycle).
 
 `license_plan_id` is optional, and only needed to disambiguate when an entity holds licenses from more than one plan.
 
+#### Release at the end of the cycle
+
+Pass `at: "end_of_cycle"` to let the entity keep its seat until the subscription renews. The seat is released at the renewal, and assigning the entity again before then cancels the release. Add `reduce_quantity: true` to also stop paying for that seat from the renewal:
+
+<CodeGroup>
+
+```typescript TypeScript
+await autumn.licenses.release({
+  customerId: "org_123",
+  entityIds: ["user_alice"],
+  at: "end_of_cycle",
+  reduceQuantity: true,
+});
+```
+
+```python Python
+await autumn.licenses.release(
+    customer_id="org_123",
+    entity_ids=["user_alice"],
+    at="end_of_cycle",
+    reduce_quantity=True,
+)
+```
+
+```bash cURL
+curl -X POST "https://api.useautumn.com/v1/licenses.release" \
+  -H "Authorization: Bearer am_sk_..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "customer_id": "org_123",
+    "entity_ids": ["user_alice"],
+    "at": "end_of_cycle",
+    "reduce_quantity": true
+  }'
+```
+
+</CodeGroup>
+
+#### Remove seats from the next cycle
+
+Lower `license_quantities` with `proration_behavior: "none"` and the customer keeps every seat they've paid for until the renewal. `quantity` is the total, including the plan's included seats, so the next invoice bills the paid seats left in the lower total. The pool shows that total as `upcoming_quantity` in the meantime:
+
+<CodeGroup>
+
+```typescript TypeScript
+await autumn.billing.update({
+  customerId: "org_123",
+  planId: "team",
+  licenseQuantities: [{ licensePlanId: "seat", quantity: 3 }],
+  prorationBehavior: "none",
+});
+```
+
+```python Python
+await autumn.billing.update(
+    customer_id="org_123",
+    plan_id="team",
+    license_quantities=[{"license_plan_id": "seat", "quantity": 3}],
+    proration_behavior="none",
+)
+```
+
+```bash cURL
+curl -X POST "https://api.useautumn.com/v1/billing.update" \
+  -H "Authorization: Bearer am_sk_..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "customer_id": "org_123",
+    "plan_id": "team",
+    "license_quantities": [{ "license_plan_id": "seat", "quantity": 3 }],
+    "proration_behavior": "none"
+  }'
+```
+
+</CodeGroup>
+
+The new count can be lower than the number of seats assigned. If more seats are still assigned than paid for when the subscription renews, Autumn releases the most recently assigned entities, and sends a `billing.updated` webhook for each one tagged `license_released`. Send the current count again to cancel a scheduled decrease.
+
+A decrease with any other `proration_behavior` applies immediately, and needs enough unassigned seats to remove.
+
 #### Inspect seats
 
-[`licenses.list`](/api-reference/licenses/listLicenses) returns each pool with its `granted`, `usage`, and `remaining` counts. [`licenses.list_assignments`](/api-reference/licenses/listLicenseAssignments) returns which entities currently hold one.
+[`licenses.list`](/api-reference/licenses/listLicenses) returns each pool with its `granted`, `usage`, and `remaining` counts, plus `upcoming_quantity` when a seat decrease is scheduled for the next renewal. [`licenses.list_assignments`](/api-reference/licenses/listLicenseAssignments) returns which entities currently hold one.
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/licenses.list" \

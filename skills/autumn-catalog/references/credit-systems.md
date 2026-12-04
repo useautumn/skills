@@ -1,6 +1,6 @@
 ## Credit Systems
 
-Credit systems let you track actions with different credit costs from a single balance pool.
+Credit systems let you track actions with different credit costs from a single balance pool. See [how Runable prices credits](https://useautumn.com/blog/how-runable-prices-an-ai-agent-for-1-7-million-users) for a real example.
 
 A credit system is made up of a list of [features](/documentation/concepts/features) that can draw from it, and a credit cost per unit of usage for each feature.
 
@@ -248,9 +248,29 @@ With [itemized invoice credits](#itemized-invoice-credits), the invoice shows on
 
 ## Itemized invoice credits
 
-When a plan bills a credit system **pay-per-use at exactly one currency unit per credit** (for example `$1` per credit, or `$100` per 100 credits), Autumn treats the balance as invoice credits: every tracked usage is attributed to the feature that spent it, and the invoice lists one line per feature ("Premium messages, 40 units … $8") and per [dimension](/documentation/modelling-pricing/dimensions#invoices-with-monetary-credits), plus a "Credits applied" line for the credits the plan included. Balances like this can only be moved by tracked usage and cycle resets, so the invoice always matches the ledger.
+When a plan bills a credit system **pay-per-use**, at any price that charges something, Autumn treats the balance as invoice credits: every tracked usage is attributed to the feature that spent it, and the invoice lists one line per feature ("Premium messages, 40 units … $8") and per [dimension](/documentation/modelling-pricing/dimensions#invoices-with-monetary-credits), plus a "Credits applied" line for the credits the plan included.
 
-Any other price shape (a fractional price per credit, prepaid packs, included-only or pooled items) bills as an ordinary overage. The decision is made per customer when the plan is attached, so changing a plan's price later never rewrites an existing customer's invoices.
+Each line is the credits it used, valued at the plan item's price. The invoice total is the same as if the overage were billed on a single line, with the one exception described under the table.
+
+| Plan item price | How each line is valued |
+|-----------------|-------------------------|
+| Flat, eg `$0.10` per credit | Credits × `$0.10` |
+| Per pack, eg `$5` per 100 credits | A part-used pack is charged whole, and that charge is spread evenly over the credits |
+| Tiered | The tiered charge is spread evenly over the credits it bills, so every line uses one blended rate |
+
+As on any usage-based price, the credits past the included amount are rounded up to a whole credit, or a whole pack, before they are priced. When that rounding applies, the charge is spread evenly over the credits, so a line can be worth slightly more than its credits × the price. The exception is a price of exactly one currency unit per credit in every tier and every currency (`$1` per credit, or `$100` per 100 credits), with no flat fees: it bills the exact credits used, without rounding up.
+
+If the whole overage is priced at nothing, for example inside a free tier, no lines are added.
+
+> **Example** <br />
+> A plan includes 1,000 credits a month, then charges `$0.10` per credit for the next 1,000 and `$0.05` after that. A customer uses 4,000 credits, so 3,000 are billed: 1,000 × $0.10 + 2,000 × $0.05 = $200, or about $0.0667 per credit. <br /><br />
+> The invoice lists each feature's credits at $0.0667, then "Credits applied −$66.67" for the 1,000 included credits. The lines total $200.
+
+If a balance holds usage that isn't attributed to a feature (for example usage carried over from a plan that wasn't itemized), that usage is billed on an "Other usage" line. Balance edits and grants work as on any balance, and the invoice still totals the single overage line: credits an edit spends are listed under the credit system itself, and credits it frees add to "Credits applied". At exactly one currency unit per credit, only tracked usage and cycle resets can move the balance.
+
+A coupon reduces the itemized lines exactly as it would the single overage line, whether it's on the subscription, the customer, a promotion code or the draft invoice itself, so the invoice total doesn't change. The exception is a coupon limited to the credit system's price: the "Credits applied" line can't carry a product, so that invoice bills the single overage line instead. Add such a coupon to the subscription or the customer, because one added to a draft invoice after its lines are built can't reach "Credits applied". At exactly one currency unit per credit the invoice stays itemized and coupons are not applied to these lines.
+
+Prepaid packs, included-only items, pooled items and items that reset on a different interval than they bill (unless priced at exactly one currency unit per credit) are billed as an ordinary balance. The decision is made per customer when the plan is attached, so changing a plan's price later never rewrites an existing customer's invoices.
 
   There is no switch to turn this on. The plan item's price decides, so a credit system can itemize on one plan and bill plainly on another.
 

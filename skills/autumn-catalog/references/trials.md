@@ -130,7 +130,7 @@ You can combine `autoEnable` with `cardRequired: false` to create an **auto-tria
 
 ## Checking trial status
 
-The customer's subscription includes a `trial_ends_at` timestamp when a trial is active. You can also expand `trials_used` to see which trials a customer has consumed:
+A subscription's `trial_ends_at` is the timestamp its trial ends or ended, and stays set after the trial is over. It's `null` only if the subscription never had a trial, so compare it with the current time to tell whether the customer is still trialing. Expired subscriptions aren't returned by `customers.get`, so list them with `subscriptions.list` to see trials that ended without converting. You can also expand `trials_used` to see which trials a customer has consumed:
 
 <CodeGroup>
 
@@ -138,18 +138,41 @@ The customer's subscription includes a `trial_ends_at` timestamp when a trial is
 const { data } = await autumn.customers.get("user_123");
 
 for (const sub of data.subscriptions) {
-  if (sub.trialEndsAt) {
+  if (sub.trialEndsAt && sub.trialEndsAt > Date.now()) {
     console.log(`Trialing until ${new Date(sub.trialEndsAt)}`);
+  }
+}
+
+const expired = await autumn.customers.listSubscriptions({
+  customerId: "user_123",
+  statuses: ["expired"],
+});
+
+for (const sub of expired.list) {
+  if (sub.status === "expired" && sub.trialEndsAt && sub.trialEndsAt < Date.now()) {
+    console.log(`Trial expired on ${new Date(sub.trialEndsAt)}`);
   }
 }
 ```
 
 ```python Python
+import time
+
 response = await autumn.customers.get("user_123")
+now_ms = time.time() * 1000
 
 for sub in response.subscriptions:
-    if sub.trial_ends_at:
+    if sub.trial_ends_at and sub.trial_ends_at > now_ms:
         print(f"Trialing until {sub.trial_ends_at}")
+
+expired = await autumn.customers.list_subscriptions(
+    customer_id="user_123",
+    statuses=["expired"],
+)
+
+for sub in expired.list:
+    if sub.status == "expired" and sub.trial_ends_at and sub.trial_ends_at < now_ms:
+        print(f"Trial expired on {sub.trial_ends_at}")
 ```
 
 </CodeGroup>

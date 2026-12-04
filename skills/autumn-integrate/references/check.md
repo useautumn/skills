@@ -2,7 +2,9 @@
 
 When you create a plan in Autumn, you define what features your customers on that plan get access to.
 
-The `check` method returns the `allowed` field in real-time to check if a customer should have access to a feature. You can use this to block access and prompt an upsell.
+The `check` method returns the `allowed` field in [real-time](https://useautumn.com/ledger) to check if a customer should have access to a feature. You can use this to block access and prompt an upsell.
+
+On a latency-sensitive path? The [edge cache](/documentation/edge-cache) answers `check` from inside your own cloud.
 
 ## The `allowed` field
 

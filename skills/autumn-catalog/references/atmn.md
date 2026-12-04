@@ -4,14 +4,17 @@ Contents: commands · when to use it · the config is the catalog's state (versi
 
 Use `atmn` when a project has or should have an `autumn.config.ts` source of truth.
 
-Commands — these two, not `atmn preview` (that does not exist):
+Commands — these, not `atmn preview` (that does not exist):
 
 ```sh
 atmn push          # lints, then previews the diff; applies nothing
 atmn push --yes    # apply exactly what the preview showed
+atmn push --safe   # only create ids the env doesn't hold yet; add --yes to apply
 ```
 
 `push` without `--yes` is always a dry run, on a clean org too, and it never asks anything: `--yes` is the only gate. The commands that do ask (`init`, `login --keyless`, `sandbox use`, `skills install`) print the flag to pass instead whenever there is no TTY, which is every agent run; `--headless` forces that in a terminal.
+
+`--safe` only ever adds. A plan, feature, reward, referral program or webhook is created only when its id doesn't exist yet in the target env; everything else is skipped and shown greyed under a `Safe mode` header. Edits, renames, new versions, new variants or items under an existing plan, and deletions are all skipped, and the settings lane is skipped entirely. If a new row needs an id that only a skipped change provides (a new plan using a renamed feature, say), the whole push is refused and names that change: push without `--safe` or split the change. A server too old to honour `--safe` is refused before anything is written. Use it when the user wants to add to a catalog without risking what is already there.
 
 ## When to use it
 

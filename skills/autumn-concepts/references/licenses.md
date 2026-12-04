@@ -44,6 +44,8 @@ A license's customize can change the price and add/remove items — nothing else
 - **Buy** — seat count is set on the *parent* (`license_quantities` on attach/update). The quantity is the total, including the free `included` seats. Buying a priced license attaches it at the customer level automatically.
 - **Assign** — `licenses.attach` gives a seat to an entity (creating it if you pass a `feature_id`). Idempotent; errors when no seats are free.
 - **Release** — `licenses.release` frees the seat. It does **not** change what the customer pays — they still own the seat, it's just unassigned.
+- **Release at the end of the cycle** — `licenses.release` with `at: "end_of_cycle"` keeps the entity's access until the subscription renews, then frees the seat. Assigning the entity again before then cancels it. `reduce_quantity: true` also drops one paid seat per released entity, at the same time as the release.
+- **Remove seats from the next cycle** — lower `license_quantities` on update with `proration_behavior: "none"`. The customer keeps today's seats until the renewal, the next invoice bills the lower count, and the pool shows it as `upcoming_quantity` (total seats from the next renewal; null when nothing is scheduled). The new count may be below the assigned seats: at renewal the most recently assigned entities are released, each with a `billing.updated` webhook tagged `license_released`. Sending today's count again cancels it. Any other proration behavior applies the decrease now and needs free seats.
 
 Empty seats are normal — that's the point: capacity is bought before you know who fills it.
 

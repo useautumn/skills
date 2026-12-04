@@ -174,7 +174,7 @@ You can create a feature entity for "seats" and then check access and send usage
 To use top-level balances, just omit the `entityId` from your check request.
 
   This will increment the usage counter for the top-level balance, and also
-  deduct from the first-created entity so that the sum of the the entity
+  deduct from the first-created entity so that the sum of the entity
   balances is always the same as the top-level balance.
 
 ## Deleting Entities

@@ -1,6 +1,6 @@
 ## Usage-Based Pricing
 
-Pay-per-use (usage-based) pricing charges customers based on how much of a feature they actually consume, billed at the end of each billing period. This is ideal for products where usage varies significantly between customers.
+Pay-per-use (usage-based) pricing charges customers based on how much of a feature they actually consume, billed at the end of each billing period. This is ideal for products where usage varies significantly between customers. For how this compares with metering tools, see [Autumn vs Orb](https://useautumn.com/alog/autumn-vs-orb).
 
 > **Example** <br />
 > A notification service charges $1 per 1,000 notifications sent. A customer who sends 5,000 notifications in a month pays $5 at the end of that month.

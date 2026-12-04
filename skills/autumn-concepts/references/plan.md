@@ -130,6 +130,14 @@ Metered volume variant:
 
 </trial-behavior>
 
+<past-due-behavior>
+
+- `config.ignore_past_due` is a plan setting (dashboard: plan settings → "Ignore past due"). When true, customers on the plan keep working while a payment is past due: balances still reset, usage is not blocked, and Stripe does not cancel the subscription.
+- Customers have the same flag on their own `config`. When set (true or false), the customer's value wins over every plan they hold; when unset, each plan's value decides.
+- Setting it on the plan covers current and future customers on that plan; setting it per customer covers only that customer.
+
+</past-due-behavior>
+
 <replacement-behavior>
 
 - By default, attaching a plan replaces the customer's current plan in the same group.

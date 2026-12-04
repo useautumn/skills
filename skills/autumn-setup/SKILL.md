@@ -1,6 +1,6 @@
 ---
 name: autumn-setup
-description: First-time Autumn setup — install the atmn CLI, connect to an org (sign in, or keyless with no account), turn the user's pricing into autumn.config.ts, and push it to a sandbox org. Use when the user is new to Autumn, pastes an Autumn setup prompt, or asks to set up Autumn, add billing, monetization, subscriptions, usage-based billing, pricing, or plans. If Autumn is already set up, use autumn-catalog instead.
+description: First-time Autumn setup — install the atmn CLI, connect to an org (sign in, or keyless with no account, over the CLI or plain HTTP), turn the user's pricing into autumn.config.ts, and push it to a sandbox org. Use when the user is new to Autumn, pastes an Autumn setup prompt, or asks to set up Autumn, add billing, monetization, subscriptions, usage-based billing, pricing, or plans. If Autumn is already set up, use autumn-catalog instead.
 ---
 
 # Setup
@@ -11,11 +11,12 @@ Take the user from "I want billing" to pricing that is live in a sandbox org and
 
 These apply the whole time, not just in one phase.
 
-- CLI-first: everything happens in `autumn.config.ts` and `atmn`. The only browser moments are signing in, or claiming a keyless org later. Never send the user to the dashboard to do the work.
+- CLI-first: everything happens in `autumn.config.ts` and `atmn`. If the CLI can't be installed, or you were told to use the API only, follow the no-CLI path in Phase 2 instead. The only browser moments are signing in, or claiming a keyless org later. Never send the user to the dashboard to do the work.
 - Never invent a price, limit, or plan name. A missing number is a question, never a guess.
 - Push only after the user approves the pricing (Phase 4), or when they already told you to go ahead without a review.
 - Sandbox by default: `AUTUMN_SECRET_KEY` is the sandbox key. Don't touch production during setup.
 - Keys: check that a key exists by its name only. Never read, print, or ask the user to paste a key into the chat. Same for a keyless org's claim token. A one-time email code is not a key — that one does come through the chat.
+- Pricing and limits change: fetch the linked page (`https://useautumn.com/pricing.md`, `https://useautumn.com/auth.md`) instead of trusting a cached copy.
 - Two tries max to fix any failing command, then stop and show the error.
 - Never run `atmn reset`, and never remove existing plans unless the user clearly asked.
 - If a step is already done, say so in one line ("Already signed in — skipping login") and move on.
@@ -58,6 +59,8 @@ Four skills share this job, and they ship inside the `atmn` CLI: `atmn init` wri
 
 `autumn-setup` (this file) is the flow. `autumn-catalog` is how to build the pricing, plus the exact `atmn` commands — load it in Phase 4. `autumn-integrate` is how the app calls Autumn — load it in Phase 6. `autumn-concepts` explains Autumn's objects — the other two load it themselves.
 
+If the user is still deciding whether to use Autumn at all, evaluate first with https://useautumn.com/evaluate.md, then come back here.
+
 Then check three things:
 
 - `autumn.config.ts` exists → Autumn is already set up here. Say so, treat the file as the truth, and use `autumn-catalog` for the changes; come back at Phase 5 (push) when there's something to push.
@@ -74,15 +77,16 @@ Then:
 
 1. Run `atmn init` from the project root with the user's package manager (`bunx atmn init`, `pnpm exec atmn init`, `yarn atmn init`, `npx atmn init` — read it off the lockfile). Every `atmn …` command below means that run command. One command does the whole connect step: it adds `atmn` as a dependency, places the config in `autumn/` (its own package in a monorepo — it asks where, or takes `--path` and `--name`), pulls whatever the org already holds, and installs these skills beside the config. Each run prints what it did and, when it needs an answer, the flag to pass; run it again with the flag.
 2. Key already there → `init` says who it's connected to and moves on. Say so in one line.
-3. No key → `init` stops and asks how to connect. Ask the user the same thing, one question, two options, plain words:
+3. No key → go keyless by default. Don't ask first: run `atmn init --keyless` (with no TTY, plain `atmn init` does the same). Then say in one line what you did, and that signing in is still open, something like:
 
-   > Two ways to start: sign in to an Autumn account (I'll open a browser), or go keyless — I set up a sandbox for you right now and you link an account later. Which do you want?
+   > Set up a keyless Autumn sandbox for this project, no account needed. You can claim it whenever you like, or tell me if you'd rather sign in with your own account (`atmn init --login`).
 
-   Always ask this one, even if the user told you to handle everything yourself — a keyless org has no owner until they link it, and that is their call, not yours. Pick keyless without asking only when there is genuinely nobody in the chat to answer (an unattended run), and say in one line that you did.
-4. Connect the way they chose, by running `init` again with the flag:
+   Sign in instead only when the user has explicitly said they want to use their own Autumn account.
+4. The ways to connect:
 
    - **Sign in** → say a browser window is coming, then `atmn init --login`. It opens the browser to sign in and create or pick an org, prints the sign-in URL, and waits — that's normal, it's not stuck. If the browser doesn't open (SSH, sandbox), that's not a failure: send the user the printed URL as-is and wait. Keys get saved to `.env`. Fails → retry once, then stop and tell the user what failed. Offer the ways forward — go keyless, or they copy their own sandbox key from app.useautumn.com into `.env` as `AUTUMN_SECRET_KEY` — and wait for their answer. Never switch to keyless on your own.
-   - **Keyless** → `atmn init --keyless`. It provisions a sandbox org and saves its key to `.env` as `AUTUMN_SECRET_KEY`. No account, no browser, nothing for the user to do. The org is a real one: pushing, customers, and billing all work the same. It has no owner until Phase 7 links one, and the key doesn't change when that happens. `init` prints the deadline for linking; note it for Phase 7. For what provisioning and linking do underneath, and their limits, read `references/keyless.md`.
+   - **Keyless** → `atmn init --keyless`. It provisions a sandbox org and saves its key to `.env` as `AUTUMN_SECRET_KEY`. No account, no browser, nothing for the user to do. The org is a real one: pushing, customers, and billing all work the same. It has no owner until Phase 7 links one, and the key doesn't change when that happens.
+   - **Keyless without the CLI** (no Node toolchain, no package installs allowed, or told to use the API only) → follow `https://useautumn.com/auth.md`: it provisions over HTTP, then you call the API with the key and build the catalog with `/v1/plans.create` instead of `autumn.config.ts`. For what provisioning and claiming do underneath, with and without the CLI, read `references/keyless.md`.
 
 5. `init` pulled the org's catalog into the config. If plans showed up ("Pulled N entries"), say so and go through them with the user before changing anything. A brand-new or keyless org is empty; the config is a scaffold for Phase 4 to fill.
 
@@ -139,9 +143,7 @@ Offer once, right after they've seen the integration work, because that's when t
 
 > Want to link this to your account? I’ll create a secure sign-in link so you can claim the org and open everything that just ran in the dashboard.
 
-No → fine, drop it and say the offer stands whenever. Yes → ask which email to send the link to, run `atmn login --claim <email>`, and give them the returned claim URL. Autumn also emails that same URL — say so, naming the address, so they know where to find it later ("Also sent to you@example.com"). Whoever opens the link and signs in becomes the owner — the email is only where the link is delivered, so treat the link like the key and give it to the user alone. Linking makes them the owner: same key, same plans, same customers, plus the dashboard. An account that already exists works the same way; the new org is added beside their existing ones and becomes active after confirmation.
-
-Unclaimed orgs don't wait forever, so mention the window `init` printed when you offer — as a fact, not a threat. If linking fails, nothing is lost: the key keeps working and they can try again, or sign up normally and push the same config. What the commands do underneath: `references/keyless.md`.
+No → fine, drop it and say the offer stands whenever. Yes → ask which email to send the link to, run `atmn login --claim <email>` (without the CLI, claim as in `https://useautumn.com/auth.md`), and give them the claim URL, saying it was also emailed to that address. Treat the link like the key and give it to the user alone. There's no deadline, and if it fails nothing is lost: the key keeps working.
 
 ## Phase 8 — Done
 

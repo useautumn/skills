@@ -66,6 +66,7 @@
 <additional>
 
 - Billing controls can change usage behavior after balances are provisioned; see the Billing Controls section in this Concepts resource.
+- `config.ignore_past_due` on a customer overrides the same setting on each of their plans; leave it unset to follow the plans. See the past-due section of the Plan concept.
 - Use `expand` to pull related details when needed, such as attached plans, features, entities, invoices, payment method, or billing-control runtime state.
 
 </additional>

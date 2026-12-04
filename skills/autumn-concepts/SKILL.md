@@ -88,11 +88,15 @@ For modeling plan items, or when you need concrete API request-body examples (in
 
 For using customize, reading plan update previews, or representing a small diff from a base plan, read `references/customize.md`.
 
+For changing many existing customers at once: drafting a migration's filter and operations, previewing who matches, dry runs, and handing the run to a person, read `references/migrations.md`.
+
 For reasoning about free trials and when billing begins, read `references/trials.md`.
 
 For distinguishing a customer from an entity (seats, sub-accounts) and their runtime billing state, read `references/customer-entity.md`.
 
 For reasoning about billing controls — runtime caps, alerts, overage, and top-ups, read `references/billing-controls.md`.
+
+For grouping customers that are the same business, finding which customers belong together, or linking, unlinking, and moving customers between accounts, read `references/accounts.md`.
 
 For setting or reading a customer's billing address, tax IDs, tax exemption, or invoice custom fields, read `references/billing-details.md`.
 
