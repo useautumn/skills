@@ -369,9 +369,9 @@ Model IDs follow the `provider/model` format:
 - OpenRouter models: `openrouter/anthropic/claude-opus-4.6`
 - Custom models: `custom/my-model-name`
 
-For standard models, pricing is automatically fetched from models.dev, including separate rates for cache reads/writes, reasoning, and audio tokens where the model publishes them, plus large-context tier pricing (e.g. above 200k input tokens) when applicable.
+For standard models, Autumn uses Models.dev pricing, including separate rates for cache reads, short- and long-lived cache writes, reasoning, and audio where published. It uses the highest published context threshold the text prompt exceeds (for example, 100k for Claude Haiku 5.5). Send long-lived cache writes in `cache_write_long_tokens` (`cacheWriteLongTokens` in TypeScript); if no rate is published, they cost twice the applicable input rate.
 
-For custom models, you must specify both `inputCost` and `outputCost` in dollars per million tokens — tracking fails if either is missing. Custom models bill input and output tokens only; cache, reasoning, and audio pools are ignored.
+For custom models, you must specify both `inputCost` and `outputCost` in dollars per million tokens — tracking fails if either is missing. Custom models bill input and output tokens and charge long-lived cache writes at twice `inputCost`. Cache reads, short-lived writes, reasoning, and audio are ignored.
 
 ### Tracking Token Usage
 
