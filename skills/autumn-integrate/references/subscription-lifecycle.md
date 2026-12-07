@@ -309,3 +309,57 @@ const response = await autumn.billing.attach({
 ```
 
 Only consumable metered features support carry-over. Boolean features, unlimited features, and allocated (non-consumable) features are not eligible.
+
+### Prorating balances on a mid-cycle change
+
+By default, a mid-cycle plan change charges a prorated amount but grants the new plan's full allowance. Use `prorateBalances` to grant balances in proportion to the time left in each feature's reset cycle instead, so the balance mirrors the invoice.
+
+<CodeGroup>
+
+```typescript TypeScript
+const response = await autumn.billing.attach({
+  customerId: "user_123",
+  planId: "premium",
+  prorateBalances: {
+    enabled: true,
+  },
+});
+```
+
+```python Python
+response = await autumn.billing.attach(
+    customer_id="user_123",
+    plan_id="premium",
+    prorate_balances={
+        "enabled": True,
+    },
+)
+```
+
+```bash cURL
+curl -X POST 'https://api.useautumn.com/v1/billing.attach' \
+  -H 'Authorization: Bearer am_sk_...' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "customer_id": "user_123",
+    "plan_id": "premium",
+    "prorate_balances": {
+      "enabled": true
+    }
+  }'
+```
+
+</CodeGroup>
+
+**Example:** A customer on Pro (1,000 credits, $20/month) has used 400 credits. On day 15 of 30 they upgrade to Premium (5,000 credits, $50/month). They are charged $15, and with `prorateBalances` enabled they keep their 600 remaining credits and gain half of the 4,000 difference: 2,600 remaining, 3,000 granted this cycle. The next reset restores the full 5,000.
+
+How it behaves:
+
+- **It follows the charge.** Balances are prorated only when the change is charged prorated. Changes with `prorationBehavior` set to `none` or `bill_difference`, trials, a reset billing cycle anchor, scheduled changes, and a new subscription starting a fresh cycle grant the full allowance as usual.
+- **Usage always carries** for prorated features, whatever `carryOverUsages` says. A downgrade can't push the balance below zero.
+- **Overage works as it does today.** Overage on the old plan is invoiced at the change, unless `carryOverUsages` is enabled, in which case it carries over as usage.
+- **Eligible features** are consumable features with a reset interval. Boolean, unlimited, allocated and lifetime balances are never prorated, and rollover balances carry over unchanged. Pass `featureIds` to limit it to specific features.
+- **Quantities and seats too.** On `billing.update`, a mid-cycle prepaid quantity or license seat increase grants the added units for the time left, and a decrease takes them away the same way. For example, if each seat brings 100 credits and 2 seats are added halfway through the cycle, the pool gains 100 credits, not 200. One-off seats are charged in full, so they bring their full credits.
+- **The reset date doesn't move**, and the next reset restores the new plan's full allowance.
+
+`prorateBalances` can't be combined with `carryOverBalances`.
