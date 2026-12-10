@@ -108,12 +108,75 @@ curl -X POST "https://api.useautumn.com/v1/customers/update" \
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `feature_id` | string | The feature to apply the spend limit to |
+| `feature_id` | string (optional) | The feature to apply the spend limit to. Required unless `limit_type` is `amount` |
 | `enabled` | boolean | Whether the spend limit is active |
-| `overage_limit` | number (optional) | Maximum overage units allowed beyond the included amount |
+| `limit_type` | string (optional) | How `overage_limit` is read: `absolute` (units, the default), `usage_percentage` (percent of the plan's included amount) or `amount` (money) |
+| `overage_limit` | number (optional) | Maximum overage allowed beyond the included amount, in the unit `limit_type` names |
 | `skip_overage_billing` | boolean (optional) | When `true`, overage on this feature is never billed — usage beyond the included amount is not added to the customer's invoice. Usage tracking and balance resets are unaffected. |
 
-The `overage_limit` is measured in the same units as the feature's balance — not in dollars. For example, if your feature is "API calls", an `overage_limit` of 5,000 means 5,000 additional API calls beyond the included amount.
+By default the `overage_limit` is measured in the same units as the feature's balance — not in dollars. For example, if your feature is "API calls", an `overage_limit` of 5,000 means 5,000 additional API calls beyond the included amount. To cap overage in money, use an amount limit.
+
+## Amount limits
+
+Set `limit_type: "amount"` to cap overage spend in the customer's currency. The amount is what the overage would be invoiced at, before tax and discounts: an `overage_limit` of `50` stops overage once it would cost more than $50.
+
+An amount limit can name one feature, or leave `feature_id` out to cap overage spend across all features together.
+
+<CodeGroup>
+
+```typescript TypeScript
+await autumn.customers.update({
+  customerId: "user_123",
+  billingControls: {
+    spendLimits: [
+      // At most $200 of overage in total
+      { enabled: true, limitType: "amount", overageLimit: 200 },
+      // At most $50 of it on credits
+      { featureId: "credits", enabled: true, limitType: "amount", overageLimit: 50 },
+    ],
+  },
+});
+```
+
+```python Python
+await autumn.customers.update(
+    customer_id="user_123",
+    billing_controls={
+        "spend_limits": [
+            # At most $200 of overage in total
+            {"enabled": True, "limit_type": "amount", "overage_limit": 200},
+            # At most $50 of it on credits
+            {"feature_id": "credits", "enabled": True, "limit_type": "amount", "overage_limit": 50},
+        ],
+    },
+)
+```
+
+```bash cURL
+curl -X POST "https://api.useautumn.com/v1/customers/update" \
+  -H "Authorization: Bearer am_sk_..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "customer_id": "user_123",
+    "billing_controls": {
+      "spend_limits": [
+        {"enabled": true, "limit_type": "amount", "overage_limit": 200},
+        {"feature_id": "credits", "enabled": true, "limit_type": "amount", "overage_limit": 50}
+      ]
+    }
+  }'
+```
+
+</CodeGroup>
+
+How amount limits behave:
+
+- Only pay-per-use overage counts. Base fees, prepaid quantities and top-ups do not, and overage on a feature with no price costs nothing.
+- Overage is priced as the invoice prices it, with tiers and billing units. At $4 per 100 emails, a $10 limit allows 200 emails of overage: a third pack would make $12.
+- A feature can have its own limit and sit under the all-features limit. Both apply and whichever is reached first blocks.
+- Only amount limits can leave `feature_id` out. Unit and percentage limits always name a feature, and so does `skip_overage_billing`.
+- Spend on a balance returns to zero when the balance resets, as it does for unit limits.
+- The customer and entity responses return `spent` on each amount limit: the overage spend counted against it so far.
 
 ## Skipping overage billing
 
