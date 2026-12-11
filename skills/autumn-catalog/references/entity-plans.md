@@ -483,6 +483,8 @@ curl -X POST "https://api.useautumn.com/v1/billing.update" \
 
 The new count can be lower than the number of seats assigned. If more seats are still assigned than paid for when the subscription renews, Autumn releases the most recently assigned entities, and sends a `billing.updated` webhook for each one tagged `license_released`. Send the current count again to cancel a scheduled decrease.
 
+When the renewal applies the lower count, Autumn also sends one customer-level `billing.updated` webhook tagged `scheduled_license_quantity_applied`, with the parent plan as `updated`. It is sent whether or not any seat was released, so you can use it to refresh billing state you cache.
+
 A decrease with any other `proration_behavior` applies immediately, and needs enough unassigned seats to remove.
 
 #### Inspect seats
