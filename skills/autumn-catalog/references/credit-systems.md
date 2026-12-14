@@ -270,9 +270,22 @@ If a balance holds usage that isn't attributed to a feature (for example usage c
 
 A coupon reduces the itemized lines exactly as it would the single overage line, whether it's on the subscription, the customer, a promotion code or the draft invoice itself, so the invoice total doesn't change. The exception is a coupon limited to the credit system's price: the "Credits applied" line can't carry a product, so that invoice bills the single overage line instead. Add such a coupon to the subscription or the customer, because one added to a draft invoice after its lines are built can't reach "Credits applied". At exactly one currency unit per credit the invoice stays itemized and coupons are not applied to these lines.
 
-Prepaid packs, included-only items, pooled items and items that reset on a different interval than they bill (unless priced at exactly one currency unit per credit) are billed as an ordinary balance. The decision is made per customer when the plan is attached, so changing a plan's price later never rewrites an existing customer's invoices.
+Prepaid packs, included-only items, pooled items and items that reset more often than they bill (unless priced at exactly one currency unit per credit) are billed as an ordinary balance. The decision is made per customer when the plan is attached, so changing a plan's price later never rewrites an existing customer's invoices.
 
   There is no switch to turn this on. The plan item's price decides, so a credit system can itemize on one plan and bill plainly on another.
+
+### Tiered prices per feature
+
+On a monetary credit system, the tiers on a pay-per-use price work as a volume discount. Each feature's line is billed at the first tier's price, which is the list price. A "volume discount" line per feature then takes off the difference between the list price and the tier the credits fall in. Tier thresholds count credits across all features in the reset period. So with a yearly reset billed monthly, the discount keeps building over the year's invoices. Every feature pays the tier's `amount` unless the tier also sets `feature_amounts`: a price for each feature, keyed by feature id, at or below the list price.
+
+```json
+"tiers": [
+  { "to": 100, "amount": 0.10, "feature_amounts": { "premium_messages": 0.05 } },
+  { "to": "inf", "amount": 0.08, "feature_amounts": { "premium_messages": 0.04 } }
+]
+```
+
+> The list price is $0.10 per credit. Premium messages get 50% off up to 100 credits, and 60% off after that. Other features pay the list price up to 100 credits, and get 20% off after that.
 
 ## Stacking with direct balances
 
