@@ -274,18 +274,96 @@ Prepaid packs, included-only items, pooled items and items that reset more often
 
   There is no switch to turn this on. The plan item's price decides, so a credit system can itemize on one plan and bill plainly on another.
 
-### Tiered prices per feature
+### Tiered prices
 
-On a monetary credit system, the tiers on a pay-per-use price work as a volume discount. Each feature's line is billed at the first tier's price, which is the list price. A "volume discount" line per feature then takes off the difference between the list price and the tier the credits fall in. Tier thresholds count credits across all features in the reset period. So with a yearly reset billed monthly, the discount keeps building over the year's invoices. Every feature pays the tier's `amount` unless the tier also sets `feature_amounts`: a price for each feature, keyed by feature id, at or below the list price.
+On a monetary credit system, the tiers on a pay-per-use price work as a volume discount. Each feature's line is billed at the first tier's price, which is the list price. One "volume discount" line then takes off the difference between the list price and the tier the credits fall in. Tier thresholds count credits across all features in the reset period. So with a yearly reset billed monthly, the discount keeps building over the year's invoices.
 
 ```json
 "tiers": [
-  { "to": 100, "amount": 0.10, "feature_amounts": { "premium_messages": 0.05 } },
-  { "to": "inf", "amount": 0.08, "feature_amounts": { "premium_messages": 0.04 } }
+  { "to": 100, "amount": 0.10 },
+  { "to": "inf", "amount": 0.08 }
 ]
 ```
 
-> The list price is $0.10 per credit. Premium messages get 50% off up to 100 credits, and 60% off after that. Other features pay the list price up to 100 credits, and get 20% off after that.
+> The list price is $0.10 per credit. Every feature pays it up to 100 credits, and gets 20% off after that.
+
+### Usage discounts
+
+To discount some features and not others, or to let usage of one feature unlock a discount on another, add `discounts` to the pay-per-use price of a monetary credit system. Each entry takes a percentage off the list price of chosen features once spend or units on chosen features pass a threshold in the item's reset period.
+
+```json
+{
+  "feature_id": "credits",
+  "reset": { "interval": "quarter" },
+  "price": {
+    "amount": 1,
+    "billing_method": "usage_based",
+    "interval": "month",
+    "discounts": [
+      {
+        "id": "volume_search",
+        "name": "Volume discount",
+        "applies_to": ["search_requests"],
+        "tiers": [
+          { "to": 10000, "percent_off": 0 },
+          { "to": "inf", "percent_off": 20 }
+        ]
+      },
+      {
+        "id": "search_unlocks_agent",
+        "name": "Search loyalty discount",
+        "applies_to": ["agent_runs"],
+        "based_on": { "feature_ids": ["search_requests"], "measure": "spend" },
+        "tiers": [
+          { "to": 10, "percent_off": 0 },
+          { "to": "inf", "percent_off": 2 }
+        ]
+      },
+      {
+        "id": "contents_unlocks_search",
+        "name": "Contents bonus",
+        "applies_to": ["search_requests"],
+        "based_on": { "feature_ids": ["content_pages"], "measure": "units" },
+        "tiers": [
+          { "to": 1000000, "percent_off": 0 },
+          { "to": "inf", "percent_off": 5 }
+        ]
+      }
+    ]
+  }
+}
+```
+
+| Field | Meaning | When left out |
+|-------|---------|---------------|
+| `id` | Stable key for the entry | Required |
+| `name` | Starts the invoice line | "Discount" |
+| `applies_to` | Feature IDs that get the percentage off | Every feature the item prices |
+| `based_on.feature_ids` | Feature IDs whose usage moves the counter | Every feature the item prices |
+| `based_on.measure` | `spend` (at list price, before any discount) or `units` (exactly one feature) | `spend` |
+| `tiers[]` | `to` (the last is `"inf"`) and `percent_off` from 0 to 100, off the current list price | Required |
+
+How they are worked out:
+
+- **Period.** A discount counts over the reset cycle of the item it sits on. For a quarterly or yearly discount, use an item that resets on that cycle and bills monthly. Put included credits on a separate free item: their usage never moves a counter.
+- **Feature IDs only.** Sources and targets are features and every percentage is off the current list price, so changing a feature's credit cost or the price per credit needs no edit to the discounts.
+- **Counting.** Thresholds count spend at list price, before any discount, so one discount can't feed another. A spend threshold is in the price's base currency.
+- **Forward only.** Usage billed before a threshold is crossed is never re-rated. On the invoice that crosses it, the discounted features' charge is split in proportion to how much of the counted usage fell past the threshold.
+- **Stacking.** Within an entry only the tier reached applies. Entries on the same feature add up, together with the volume discount from the price's `tiers`, and never take more off a feature than it was charged.
+
+Each entry bills as its own negative line, one per paid tier reached, after the usage lines and before "Credits applied":
+
+```
+Search  1,600 x $0.005                                                      $8.00
+Agent   4,000 x $0.05                                                     $200.00
+Search loyalty discount: 2% off Agent over $10 Search spend per quarter    -$2.00
+```
+
+> Search spend went from $6 to $14 this quarter and the threshold is $10, so half of this invoice's Search usage fell past it. Half of the $200 Agent charge gets 2% off.
+
+On the invoice's line items, such a line has `type: "discount"` and the entry's `discount_id`, with `counter_start`, `counter_end`, `counter_period` and the `tiers` it reached. The counter is the spend or units of the `based_on` features, and a tier's `spend` is the charge the percentage applied to.
+
+  `discounts` is only supported on the pay-per-use price of a credit system billed as money, and may only name features in that credit system.
 
 ## Stacking with direct balances
 
