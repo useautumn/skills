@@ -531,9 +531,14 @@ Billing controls can be set at two levels:
 | **Usage alerts** | Yes | Yes |
 | **Auto top-ups** | Yes | No |
 
-**Entity-level** controls are configured by updating the entity instead of the customer. Entity-level controls override customer-level controls for that entity — for example, an entity overage override takes precedence over the customer-level setting, and entity spend limits override the customer-level limit.
+**Entity-level** controls are configured by updating the entity instead of the customer. For overage and spend limits, entity-level controls override customer-level controls for that entity — for example, an entity overage override takes precedence over the customer-level setting, and entity spend limits override the customer-level limit.
 
-Overrides are resolved **per feature**: an entity's own entry for a feature wins, and the customer's entries fill in any features the entity doesn't set. For usage limits specifically, an inherited (customer-level) cap counts usage against the **shared customer window** — it's the same aggregate cap, not a separate per-entity copy. An entity-level usage limit, by contrast, gets its own per-entity window and counter.
+Overrides are resolved **per feature**: an entity's own entry for a feature wins, and the customer's entries fill in any features the entity doesn't set.
+
+**Usage limits stack instead of overriding.** A customer-level usage limit counts usage against the **shared customer window** — one aggregate cap for the customer and all of its entities, not a separate per-entity copy. An entity-level usage limit adds its own per-entity window and counter on top. An entity's usage always counts toward both, and it is blocked as soon as either limit is reached, so an entity limit can never raise the customer's limit. The two limits can use different intervals, and disabling an entity's limit (`enabled: false`) removes only that limit: the customer's still applies. Limits with different filters are separate counters, and each stacks only with the limit that has the same filter.
+
+> **Example — stacked limits** <br />
+> A workspace (the customer) has a usage limit of 100/month, and Alice (an entity) has a limit of 50/month. If Bob, another entity, uses 80, Alice can use 20 more before the workspace limit blocks everyone. If Bob uses nothing, Alice can use 50 before her own limit blocks her, and Bob still has 50 left. Raising Alice's limit to 500 doesn't change the ceiling: she still stops when the workspace reaches 100.
 
 > **Example — per-entity cap** <br />
 > An org (the customer) has 1,000 monthly API calls shared across its workspaces (entities). You set a customer-level usage limit of 1,000/month so the org can't exceed its plan, and an entity-level limit of 200/day on a noisy workspace so it can't starve the others. The workspace is blocked at 200/day; the org is blocked at 1,000/month.

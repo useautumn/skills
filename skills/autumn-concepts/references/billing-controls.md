@@ -46,6 +46,7 @@ Every overage behavior is a combination of the three:
 
 - Plan-level controls are **inherited defaults**, resolved when access is checked — they are never copied onto the customer. Changing the plan's controls changes every subscriber that hasn't set their own.
 - Precedence per feature: **entity > customer > plan**. A customer's entry for a feature shadows the plan's entry wholesale — there is no field-level merging.
+- `usage_limits` are the exception between entity and customer: they **stack** rather than override. An entity's usage counts toward its own limit and the customer's limit for the same feature (and filter), and whichever is reached first blocks — workspace limit 100/month, Alice 50/month: if Bob used 80, Alice can use 20; if Bob used 0, Alice can use 50. An entity limit can never raise the customer's (Alice at 500 still stops at the workspace's 100), the two can use different intervals (200/day for Alice, 1,000/month for the workspace), and `enabled: false` on the entity's entry removes only the entity's limit. A plan's usage limit stays a default: a customer or entity entry for that feature + filter replaces it.
 - When several attached plans carry an entry for the same feature: the **most restrictive** wins for `usage_limits`, `spend_limits`, and `overage_allowed`; for `auto_topups` and `usage_alerts` the most recently attached plan wins.
 - Customer API responses tag each control with its `source` (`plan` or `customer`) so you can tell an inherited default from an explicit setting.
 
