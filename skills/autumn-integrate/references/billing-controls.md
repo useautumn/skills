@@ -288,6 +288,53 @@ When a feature is part of a [credit system](/documentation/modelling-pricing/cre
 
 When more than one cap applies to a check (the cap on the evaluated feature and a cap on its parent credit system), Autumn enforces the **tightest** one — the remaining headroom is the minimum across all armed caps.
 
+### Caps on one billing method
+
+A usage limit can count only the usage billed one way. Set `filter.billing_method` to:
+
+| Value | Usage it counts |
+|-------|-----------------|
+| `prepaid` | Usage drawn from balances bought up front, such as credit packs and top-ups |
+| `usage_based` | Usage-based only: what a usage-based item uses beyond its free allowance (paid overage) |
+| `included` | Usage that costs nothing extra: a plan's free allowance, the free allowance on a pay-per-use item, and credits granted outside a plan (promo credits) |
+
+A cap with a billing method only holds back the usage it counts. Once it is reached, usage keeps drawing from the customer's other balances and is blocked only when those run out too. A single `track` that draws from several balances is split: only the part that matches counts.
+
+A pay-per-use item is split at its free allowance. Usage inside the allowance counts as `included`; only the overage you bill for counts as `usage_based`. A single `track` that crosses the allowance is split the same way.
+
+> **Example** <br />
+> A plan gives **100 free credits**, then charges **$0.01 per credit**. The customer uses 150. A cap on `included` counts 100, a cap on `usage_based` counts 50, and a cap with no billing method counts all 150.
+
+Two things follow from the split:
+
+- When a `usage_based` cap is reached, the customer can still use what is left of the free allowance. Usage stops when the allowance runs out.
+- When an `included` cap is reached while free allowance is left, that item gives nothing more. It does not skip ahead into paid overage.
+
+> **Example** <br />
+> A workspace has **500 free credits a month** and has bought a pack of **1,000 credits**. You let Alice use as much of the free pool as she likes, but at most **100 purchased credits a month**. Set a usage limit of 100 on `org_credits` with `filter.billing_method: "prepaid"` on Alice's entity. A request that costs 30 credits, 10 from free credits and 20 from the pack, adds 20 to her cap. Once she has used 100 purchased credits, her requests still draw from the free credits, and are blocked only when those are gone.
+
+```bash cURL
+curl -X POST "https://api.useautumn.com/v1/entities/update" \
+  -H "Authorization: Bearer am_sk_..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "customer_id": "workspace_123",
+    "entity_id": "alice",
+    "billing_controls": {
+      "usage_limits": [{
+        "feature_id": "org_credits",
+        "limit": 100,
+        "interval": "month",
+        "filter": { "billing_method": "prepaid" }
+      }]
+    }
+  }'
+```
+
+`billing_method` can be combined with `filter.properties` (the event must match the properties, and only the part drawn from matching balances counts) or used on its own. A filter must set at least one of the two. Limits on the same feature with different filters are separate limits with separate counters, so a `prepaid` cap and a cap with no filter can sit side by side: the first counts purchased usage only, the second counts everything.
+
+A [usage alert](#usage-alerts) with `basis: "usage_limit"` points at the limit that has the same `filter`, billing method included.
+
 ## Usage Alerts
 
 Usage alerts fire a webhook when a customer's usage crosses a threshold. They don't block usage — they notify, so you can take action like sending a warning email or prompting an upgrade.
