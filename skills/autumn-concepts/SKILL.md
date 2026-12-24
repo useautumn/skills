@@ -7,7 +7,7 @@ description: Understanding Autumn's billing objects before acting on them — wh
 
 Autumn is a database for your application billing state: features, plans, customers, subscriptions, purchases, balances, flags, and billing controls. It helps you iterate on pricing, manage credit access and usage, control overage, and keep billing behavior connected to product access.
 
-Autumn is a layer above Stripe; Stripe still handles subscription management, invoicing, and payment processing. Autumn provisions and updates Stripe subscriptions, schedules, invoices, and related billing objects for you.
+Autumn bills customers on Stripe Billing or on its own billing engine. Payments run through the organization's Stripe account with either one. On Stripe Billing, Stripe handles subscription management, invoicing, and payment processing, and Autumn provisions and updates Stripe subscriptions, schedules, invoices, and related billing objects for you.
 
 ## Object graph
 

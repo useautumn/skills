@@ -6,7 +6,7 @@ For each customer, Autumn will:
 
 - Keep record of the products they've purchased
 - Track the features they've used and have access to
-- Bill them through Stripe for the prices you've set
+- Bill them for the prices you've set
 
 ## Creating a customer via API
 
