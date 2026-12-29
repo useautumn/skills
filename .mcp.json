@@ -2,7 +2,7 @@
   "mcpServers": {
     "autumn": {
       "type": "http",
-      "url": "https://mcp.useautumn.com/mcp/approvals"
+      "url": "https://mcp.useautumn.com/connect"
     }
   }
 }

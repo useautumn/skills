@@ -1,6 +1,6 @@
 # Autumn
 
-Autumn is a real-time billing engine for usage-based pricing, credits and entitlements. This plugin connects Claude to your Autumn account, so it can look into billing questions, set up deals and invoices, and report on revenue and usage. It asks before it changes anything.
+Autumn is a real-time billing engine for usage-based pricing, credits and entitlements. This plugin connects Claude to your Autumn account, so it can look into billing questions, set up deals and invoices, and report on revenue and usage. It asks before it changes any billing or pricing.
 
 It also adds skills for setting up your pricing and adding billing to your app.
 
@@ -14,7 +14,7 @@ In Claude Code:
 
 ## What's in it
 
-- **Autumn connector** (`https://mcp.useautumn.com/mcp/approvals`). You sign in with your Autumn account and pick Sandbox or Live. Claude can read customers, plans, usage and invoices. Every change, like a plan switch or a refund, shows you the exact change first and only goes through once you approve it.
+- **Autumn connector** (`https://mcp.useautumn.com/connect`). You sign in with your Autumn account and pick Sandbox or Live. Claude can read customers, plans, usage and invoices. Every billing or pricing change, like a plan switch or a refund, shows you the exact change first and only goes through once you approve it.
 - **autumn-setup** installs the `atmn` CLI, turns your pricing into `autumn.config.ts` and pushes it to a sandbox.
 - **autumn-catalog** models your pricing as plans, credits and add-ons.
 - **autumn-integrate** adds checkout, feature gating and usage tracking to your app's backend.
