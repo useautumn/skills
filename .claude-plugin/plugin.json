@@ -1,0 +1,21 @@
+{
+  "name": "autumn",
+  "displayName": "Autumn",
+  "version": "1.0.0",
+  "description": "Automate billing support, invoicing and reporting, and set up usage-based billing and credits.",
+  "author": {
+    "name": "Autumn",
+    "email": "support@useautumn.com",
+    "url": "https://useautumn.com"
+  },
+  "homepage": "https://docs.useautumn.com",
+  "repository": "https://github.com/useautumn/skills",
+  "license": "MIT",
+  "keywords": [
+    "billing",
+    "pricing",
+    "usage-based billing",
+    "credits"
+  ],
+  "privacyPolicyUrl": "https://useautumn.com/privacy"
+}

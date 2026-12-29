@@ -1,0 +1,15 @@
+{
+  "name": "autumn",
+  "description": "Autumn's plugin for Claude.",
+  "owner": {
+    "name": "Autumn",
+    "email": "support@useautumn.com"
+  },
+  "plugins": [
+    {
+      "name": "autumn",
+      "source": "./",
+      "description": "Automate billing support, invoicing and reporting, and set up usage-based billing and credits."
+    }
+  ]
+}
