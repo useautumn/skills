@@ -21,7 +21,7 @@ Check if a user has enough remaining balance of messages, before executing the a
 import { Autumn } from "autumn-js";
 
 const autumn = new Autumn({
-  secretKey: 'am_sk_42424242',
+  secretKey: 'YOUR_API_KEY',
 });
 
 // Check if user can send 1 message
@@ -41,7 +41,7 @@ if (!allowed) {
 import asyncio
 from autumn_sdk import Autumn
 
-autumn = Autumn('am_sk_42424242')
+autumn = Autumn('YOUR_API_KEY')
 
 async def main():
     # Check feature access
@@ -57,7 +57,7 @@ asyncio.run(main())
 ```bash cURL
 # Check feature access
 curl -X POST 'https://api.useautumn.com/v1/check' \
-  -H 'Authorization: Bearer am_sk_42424242' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{
     "customer_id": "user_123",
@@ -93,7 +93,7 @@ await autumn.track({
 import asyncio
 from autumn_sdk import Autumn
 
-autumn = Autumn('am_sk_42424242')
+autumn = Autumn('YOUR_API_KEY')
 
 # Your own function to send the chat message
 
@@ -113,7 +113,7 @@ asyncio.run(main())
 
 # Then record 1 message used
 curl -X POST 'https://api.useautumn.com/v1/track' \
-  -H 'Authorization: Bearer am_sk_42424242' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{
     "customer_id": "user_or_org_id_from_auth",

@@ -21,7 +21,7 @@ Pass a `customerId` when listing plans and each plan will include a `customerEli
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 const { list: plans } = await autumn.plans.list({
   customerId: "user_123",
@@ -36,7 +36,7 @@ for (const plan of plans) {
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 plans = await autumn.plans.list(customer_id="user_123")
 
@@ -46,7 +46,7 @@ for plan in plans.list:
 
 ```bash cURL
 curl -X POST 'https://api.useautumn.com/v1/plans.list' \
-  -H 'Authorization: Bearer am_sk_test_1234' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{ "customer_id": "user_123" }'
 
@@ -64,7 +64,7 @@ Switching plans uses `billing.attach`. See [Attaching Plans](/documentation/cust
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 const response = await autumn.billing.attach({
   customerId: "user_123",
@@ -78,7 +78,7 @@ redirect(response.paymentUrl);
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 response = await autumn.billing.attach(
     customer_id="user_123",
@@ -89,7 +89,7 @@ response = await autumn.billing.attach(
 
 ```bash cURL
 curl -X POST 'https://api.useautumn.com/v1/attach' \
-  -H 'Authorization: Bearer am_sk_test_1234' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{
     "customer_id": "user_123",
@@ -108,7 +108,7 @@ Cancel a subscription using `billing.update` with a `cancelAction`. See [Subscri
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 // Cancel at end of billing cycle
 await autumn.billing.update({
@@ -121,7 +121,7 @@ await autumn.billing.update({
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 # Cancel at end of billing cycle
 await autumn.billing.update(
@@ -133,7 +133,7 @@ await autumn.billing.update(
 
 ```bash cURL
 curl -X POST 'https://api.useautumn.com/v1/billing/update' \
-  -H 'Authorization: Bearer am_sk_test_1234' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{
     "customer_id": "user_123",
@@ -155,7 +155,7 @@ A subscription is pending cancellation when `canceledAt` is not null while the s
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 const customer = await autumn.customers.getOrCreate({
   customerId: "user_123",
@@ -177,7 +177,7 @@ if (cancellingSub) {
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 customer = await autumn.customers.get_or_create(
     customer_id="user_123"
@@ -199,7 +199,7 @@ if cancelling_sub:
 
 ```bash cURL
 curl -X POST 'https://api.useautumn.com/v1/billing/update' \
-  -H 'Authorization: Bearer am_sk_test_1234' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{
     "customer_id": "user_123",
@@ -221,7 +221,7 @@ Display the plan the user is currently on. Users can have multiple active subscr
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 const customer = await autumn.customers.getOrCreate({
   customerId: "user_123",
@@ -237,7 +237,7 @@ console.log(active?.map((sub) => sub.planId).join(", "));
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 customer = await autumn.customers.get_or_create(
     customer_id="user_123"
@@ -249,7 +249,7 @@ print([s.plan_id for s in active])
 
 ```bash cURL
 curl -X POST 'https://api.useautumn.com/v1/customers' \
-  -H 'Authorization: Bearer am_sk_test_1234' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{ "customer_id": "user_123" }'
 
@@ -266,7 +266,7 @@ Metered features have `granted`, `usage`, and `remaining` fields. Use these to d
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 const customer = await autumn.customers.getOrCreate({
   customerId: "user_123",
@@ -279,7 +279,7 @@ console.log(`${messages?.remaining} / ${messages?.granted}`);
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 customer = await autumn.customers.get_or_create(
     customer_id="user_123"
@@ -291,7 +291,7 @@ print(f"{messages.remaining} / {messages.granted}")
 
 ```bash cURL
 curl -X POST 'https://api.useautumn.com/v1/customers' \
-  -H 'Authorization: Bearer am_sk_test_1234' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{ "customer_id": "user_123" }'
 
@@ -310,7 +310,7 @@ Enable the billing portal in your [Stripe settings](https://dashboard.stripe.com
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 const { url } = await autumn.billing.openCustomerPortal({
   customerId: "user_123",
@@ -323,7 +323,7 @@ redirect(url);
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 response = await autumn.billing.open_customer_portal(
     customer_id="user_123",
@@ -334,7 +334,7 @@ response = await autumn.billing.open_customer_portal(
 
 ```bash cURL
 curl -X POST 'https://api.useautumn.com/v1/billing.open_customer_portal' \
-  -H 'Authorization: Bearer am_sk_test_1234' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{
     "customer_id": "user_123",
@@ -353,7 +353,7 @@ Autumn provides aggregate time series queries for usage data. Pass the response 
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 const { list, total } = await autumn.events.aggregate({
   customerId: "user_123",
@@ -365,7 +365,7 @@ const { list, total } = await autumn.events.aggregate({
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 response = await autumn.events.aggregate(
     customer_id="user_123",
@@ -377,7 +377,7 @@ response = await autumn.events.aggregate(
 
 ```bash cURL
 curl -X POST 'https://api.useautumn.com/v1/events.aggregate' \
-  -H 'Authorization: Bearer am_sk_test_1234' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{
     "customer_id": "user_123",

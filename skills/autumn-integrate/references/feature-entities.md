@@ -32,7 +32,7 @@ This is how seats are counted when you attach plans directly. With [licenses](/d
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 await autumn.entities.create({
   customerId: "org_123",
@@ -45,7 +45,7 @@ await autumn.entities.create({
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 await autumn.entities.create(
     customer_id="org_123",
@@ -57,7 +57,7 @@ await autumn.entities.create(
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/entities" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "org_123",
@@ -80,7 +80,7 @@ Just like with normal features, you can check feature access and track usage eve
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 const response = await autumn.check({
   customerId: "org_123",
@@ -94,7 +94,7 @@ console.log(response.allowed);
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 response = await autumn.check(
     customer_id="org_123",
@@ -106,7 +106,7 @@ print(response.allowed)
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/check" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "org_123",
@@ -124,7 +124,7 @@ curl -X POST "https://api.useautumn.com/v1/check" \
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 await autumn.track({
   customerId: "org_123",
@@ -137,7 +137,7 @@ await autumn.track({
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 await autumn.track(
     customer_id="org_123",
@@ -149,7 +149,7 @@ await autumn.track(
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/track" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "org_123",
@@ -187,7 +187,7 @@ To use top-level balances, just omit the `entityId` from your check request.
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 await autumn.entities.delete({
   customerId: "org_123",
@@ -198,7 +198,7 @@ await autumn.entities.delete({
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 await autumn.entities.delete(
     customer_id="org_123",
@@ -208,7 +208,7 @@ await autumn.entities.delete(
 
 ```bash cURL
 curl -X DELETE "https://api.useautumn.com/v1/entities/user_abc" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{ "customer_id": "org_123" }'
 ```

@@ -17,7 +17,7 @@ Use the `customers.getOrCreate` method to create a customer. This is idempotent 
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 const customer = await autumn.customers.getOrCreate({
   customerId: "user_123",
@@ -29,7 +29,7 @@ const customer = await autumn.customers.getOrCreate({
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 customer = await autumn.customers.get_or_create(
     customer_id="user_123",
@@ -40,7 +40,7 @@ customer = await autumn.customers.get_or_create(
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/customers" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",
@@ -130,7 +130,7 @@ await autumn.customers.get_or_create(
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/customers" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",
@@ -164,7 +164,7 @@ await autumn.customers.get_or_create(
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/customers" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",

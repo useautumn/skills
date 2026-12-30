@@ -59,14 +59,14 @@ You should verify this before going live. The easiest way is to point the SDK at
 
 ```typescript TypeScript
 const autumn = new Autumn({
-  secretKey: process.env.AUTUMN_SECRET_KEY,
+  secretKey: "YOUR_API_KEY",
   serverURL: "https://localhost:9999", // simulate outage
 });
 ```
 
 ```python Python
 autumn = Autumn(
-    secret_key=os.environ["AUTUMN_SECRET_KEY"],
+    secret_key="YOUR_API_KEY",
     server_url="https://localhost:9999",  # simulate outage
 )
 ```

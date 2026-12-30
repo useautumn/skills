@@ -19,7 +19,7 @@ The track route is recommended for tracking consumable features, like AI message
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 await autumn.track({
   customerId: "user_123",
@@ -31,7 +31,7 @@ await autumn.track({
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 await autumn.track(
     customer_id="user_123",
@@ -42,7 +42,7 @@ await autumn.track(
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/track" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",
@@ -85,7 +85,7 @@ response = await autumn.track(
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/track" \
-  -H "Authorization: Bearer $AUTUMN_SECRET_KEY" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",
@@ -127,7 +127,7 @@ For non-consumable features (such as seats or workspaces), you may prefer to set
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 await autumn.balances.update({
   customerId: "user_123",
@@ -139,7 +139,7 @@ await autumn.balances.update({
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 await autumn.balances.update(
     customer_id="user_123",
@@ -150,7 +150,7 @@ await autumn.balances.update(
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/balances/update" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",
@@ -186,7 +186,7 @@ Token counts are **exclusive pools**: `inputTokens` should exclude cached tokens
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 await autumn.balances.trackTokens({
   customerId: "user_123",
@@ -199,7 +199,7 @@ await autumn.balances.trackTokens({
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 await autumn.balances.track_tokens(
     customer_id="user_123",
@@ -211,7 +211,7 @@ await autumn.balances.track_tokens(
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/balances.track_tokens" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",
@@ -263,7 +263,7 @@ You can then record usage for these events from your application:
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 await autumn.track({
   customerId: "user_123",
@@ -275,7 +275,7 @@ await autumn.track({
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 await autumn.track(
     customer_id="user_123",
@@ -286,7 +286,7 @@ await autumn.track(
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/track" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",

@@ -43,7 +43,7 @@ await autumn.customers.update(
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/customers/update" \
-  -H "Authorization: Bearer $AUTUMN_SECRET_KEY" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",

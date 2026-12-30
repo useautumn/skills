@@ -34,7 +34,7 @@ If they still have messages remaining, they'll be allowed to send an AI message.
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 const response = await autumn.check({
   customerId: "user_123",
@@ -47,7 +47,7 @@ console.log(response.allowed);
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 response = await autumn.check(
     customer_id="user_123",
@@ -58,7 +58,7 @@ print(response.allowed)
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/check" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",
@@ -98,7 +98,7 @@ By default, `requiredBalance` is 1, so not passing this parameter will return `a
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 const response = await autumn.check({
   customerId: "user_123",
@@ -112,7 +112,7 @@ console.log(response.allowed);
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 response = await autumn.check(
     customer_id="user_123",
@@ -124,7 +124,7 @@ print(response.allowed)
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/check" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",
@@ -144,7 +144,7 @@ When you don't know the final cost upfront — like AI completions or long-runni
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 const response = await autumn.check({
   customerId: "user_123",
@@ -164,7 +164,7 @@ console.log(response.allowed);
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 response = await autumn.check(
     customer_id="user_123",
@@ -182,7 +182,7 @@ print(response.allowed)
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/check" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",
@@ -219,7 +219,7 @@ await autumn.balances.finalize(
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/balances.finalize" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "lock_id": "request_abc123",
@@ -238,7 +238,7 @@ For simple on/off features, use the check method to determine if a customer has 
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 const response = await autumn.check({
   customerId: "user_123",

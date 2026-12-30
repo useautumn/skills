@@ -88,7 +88,7 @@ Before allowing a customer to use a feature, `check` if they have enough credits
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 const response = await autumn.check({
   customerId: "user_123",
@@ -102,7 +102,7 @@ console.log(response.allowed);
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 response = await autumn.check(
     customer_id="user_123",
@@ -114,7 +114,7 @@ print(response.allowed)
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/check" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",
@@ -158,7 +158,7 @@ This will decrement the customer's balance by 18 credits (6 requests * 3 credits
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 await autumn.track({
   customerId: "user_123",
@@ -170,7 +170,7 @@ await autumn.track({
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 await autumn.track(
     customer_id="user_123",
@@ -181,7 +181,7 @@ await autumn.track(
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/track" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",
@@ -473,7 +473,7 @@ Use the `trackTokens` endpoint to deduct credits based on token usage:
 ```typescript TypeScript
 import { Autumn } from "autumn-js";
 
-const autumn = new Autumn({ secretKey: "am_sk_test_1234" });
+const autumn = new Autumn({ secretKey: "YOUR_API_KEY" });
 
 await autumn.balances.trackTokens({
   customerId: "user_123",
@@ -486,7 +486,7 @@ await autumn.balances.trackTokens({
 ```python Python
 from autumn_sdk import Autumn
 
-autumn = Autumn("am_sk_test_1234")
+autumn = Autumn("YOUR_API_KEY")
 
 await autumn.balances.track_tokens(
     customer_id="user_123",
@@ -498,7 +498,7 @@ await autumn.balances.track_tokens(
 
 ```bash cURL
 curl -X POST "https://api.useautumn.com/v1/balances.track_tokens" \
-  -H "Authorization: Bearer am_sk_test_1234" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "customer_id": "user_123",

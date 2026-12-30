@@ -118,7 +118,7 @@ If you'd rather sign in first, [create a secret key in the dashboard](https://ap
 Put the key in your `.env` variables, then install the Autumn SDK. If you're using the CLI, this is done for you.
 
 ```bash .env
-AUTUMN_SECRET_KEY=am_sk_test_42424242...
+AUTUMN_SECRET_KEY=YOUR_API_KEY
 ```
 
 <CodeGroup>
@@ -156,7 +156,7 @@ When the customer signs up, create an Autumn customer for them. Autumn will auto
 import { Autumn } from "autumn-js";
 
 const autumn = new Autumn({
-    secretKey: "am_sk_42424242",
+    secretKey: "YOUR_API_KEY",
 });
 
 const customer = await autumn.customers.getOrCreate({
@@ -170,7 +170,7 @@ const customer = await autumn.customers.getOrCreate({
 import asyncio
 from autumn_sdk import Autumn
 
-autumn = Autumn('am_sk_42424242')
+autumn = Autumn('YOUR_API_KEY')
 
 async def main():
     customer = await autumn.customers.get_or_create(
@@ -185,7 +185,7 @@ asyncio.run(main())
 ```bash cURL
 curl --request POST \
   --url https://api.useautumn.com/v1/customers \
-  --header 'Authorization: Bearer am_sk_42424242' \
+  --header 'Authorization: Bearer YOUR_API_KEY' \
   --header 'Content-Type: application/json' \
   --data '{
   "customer_id": "user_or_org_id_from_auth",
@@ -212,7 +212,7 @@ Call `attach` when the customer wants to purchase the <Badge color="blue">Pro</B
 import { Autumn } from "autumn-js";
 
 const autumn = new Autumn({
-    secretKey: "am_sk_42424242",
+    secretKey: "YOUR_API_KEY",
 });
 
 const response = await autumn.billing.attach({
@@ -229,7 +229,7 @@ redirect(response.paymentUrl);
 import asyncio
 from autumn_sdk import Autumn
 
-autumn = Autumn('am_sk_42424242')
+autumn = Autumn('YOUR_API_KEY')
 
 async def main():
   response = await autumn.billing.attach(
@@ -243,7 +243,7 @@ asyncio.run(main())
 
 ```bash cURL
 curl -X POST 'https://api.useautumn.com/v1/attach' \
--H 'Authorization: Bearer am_sk_42424242' \
+-H 'Authorization: Bearer YOUR_API_KEY' \
 -H 'Content-Type: application/json' \
 -d '{
   "customer_id": "user_or_org_id_from_auth",
