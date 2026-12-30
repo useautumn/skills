@@ -14,7 +14,7 @@ In Claude Code:
 
 ## What's in it
 
-- **Autumn connector** (`https://mcp.useautumn.com/connect`). You sign in with your Autumn account and pick Sandbox or Live. Claude can read customers, plans, usage and invoices. Every billing or pricing change, like a plan switch or a refund, shows you the exact change first and only goes through once you approve it.
+- **Autumn connector** (`https://mcp.useautumn.com/connect`). You sign in with your Autumn account and pick Sandbox or Production. Claude can read customers, plans, usage and invoices. Every billing or pricing change, like a plan switch or a refund, shows you the exact change first and only goes through once you approve it.
 - **autumn-setup** installs the `atmn` CLI, turns your pricing into `autumn.config.ts` and pushes it to a sandbox.
 - **autumn-catalog** models your pricing as plans, credits and add-ons.
 - **autumn-integrate** adds checkout, feature gating and usage tracking to your app's backend.
